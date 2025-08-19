@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Fracciones Propias</title>
+    <!-- Incluyendo Tailwind CSS para un diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- enlace a css-->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Contenedor principal con diseño de tarjeta -->
+    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl w-full max-w-2xl text-center">
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-sky-600 mb-2">Aprende Fracciones</h1>
+        <p class="text-slate-500 mb-6 text-base sm:text-lg">Observa la figura y escribe la fracción que representa.</p>
+
+        <!-- El lienzo donde se dibuja la fracción -->
+        <canvas id="fractionCanvas" width="600" height="100" class="border-2 border-slate-200 rounded-lg mx-auto mb-6 block max-w-full h-auto"></canvas>
+
+        <!-- Sección de entrada de respuesta y botón -->
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
+            <!-- Input de Fracción con dos campos -->
+            <div class="flex items-center justify-center">
+                <div class="flex flex-col items-center">
+                    <input type="number" id="numeratorInput" placeholder="N" class="border-2 border-slate-300 rounded-lg text-center text-xl w-20 p-2 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                    <div class="border-t-4 border-slate-400 w-24 my-2"></div>
+                    <input type="number" id="denominatorInput" placeholder="D" class="border-2 border-slate-300 rounded-lg text-center text-xl w-20 p-2 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                </div>
+            </div>
+            <button id="verifyButton" class="bg-sky-500 text-white font-semibold py-3 px-8 rounded-lg hover:bg-sky-600 active:scale-95 transition-all shadow-md w-full sm:w-auto sm:self-end">
+                Verificar
+            </button>
+        </div>
+
+        <!-- Mensaje de resultado (correcto/incorrecto) -->
+        <div id="result" class="h-10 flex items-center justify-center font-medium text-lg"></div>
+
+        <!-- Marcador con porcentaje de aciertos -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 bg-slate-50 p-4 rounded-xl mt-6 border border-slate-200">
+            <div class="text-center">
+                <p class="text-slate-600 text-xs sm:text-base">✅ Aciertos</p>
+                <span id="correctCount" class="font-bold text-2xl sm:text-3xl text-green-500">0</span>
+            </div>
+            <div class="text-center">
+                <p class="text-slate-600 text-xs sm:text-base">❌ Fallas</p>
+                <span id="incorrectCount" class="font-bold text-2xl sm:text-3xl text-red-500">0</span>
+            </div>
+            <div class="text-center">
+                <p class="text-slate-600 text-xs sm:text-base">🎯 Precisión</p>
+                <span id="accuracyPercentage" class="font-bold text-2xl sm:text-3xl text-sky-500">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
